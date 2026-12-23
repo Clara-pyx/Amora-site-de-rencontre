@@ -1,3 +1,8 @@
+const supabase = window.supabase.createClient(
+  "https://oztbiazhqdgfxmzhdowf.supabase.co",
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im96dGJpYXpocWRnZnhtemhkb3dmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NzUzNDAsImV4cCI6MjExMzU1MTM0MH0.dWj2saVCu7hqqqHwl_RvIyeeDILNJ0tio35eOgX-sYs"
+);
+
 const PROFILES = [
   {
     id: 1,
@@ -432,6 +437,7 @@ function initScrollNavbar() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  console.log("Supabase branché :", supabase);
   loadLikes();
   renderProfiles();
   updateAuthUI();
