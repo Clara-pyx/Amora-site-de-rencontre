@@ -28,7 +28,7 @@
       <div class="form-inner">
         <h1>Créer votre compte</h1>
 
-        <form id="signupForm" action="index.html" method="get">
+        <form id="signupForm"" method="post">
           <div class="input-group">
             <label for="username">Nom d'utilisateur</label>
             <input id="username" name="username" type="text" placeholder="Ex. : Léa_Lomé" autocomplete="username" required />
@@ -47,17 +47,6 @@
           <div class="input-group">
             <label for="age">Âge</label>
             <input id="age" name="age" type="number" min="18" max="120" placeholder="18+" required />
-          </div>
-
-          <div class="input-group">
-            <label for="sexual-orientation">Orientation (optionnel)</label>
-            <select id="sexual-orientation" name="sexual-orientation">
-              <option value="">Je préfère ne pas répondre</option>
-              <option value="heterosexual">Hétérosexuel·le</option>
-              <option value="homosexual">Homosexuel·le</option>
-              <option value="bisexual">Bisexuel·le</option>
-              <option value="pansexual">Pansexuel·le</option>
-            </select>
           </div>
 
           <div class="input-group">
@@ -97,24 +86,51 @@
 
   </div>
 
-  <script>
-    document.getElementById("signupForm").addEventListener("submit", (e) => {
-      const pwd = document.getElementById("password").value;
-      const confirm = document.getElementById("confirm").value;
-      if (pwd !== confirm) {
-        e.preventDefault();
-        alert("Les mots de passe ne correspondent pas.");
-        return;
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const client = window.supabase.createClient(
+    "https://oztbiazhqdgfxmzhdowf.supabase.co",
+    "sb_publishable_1aMKrlMqFZrMwbw6lFrGkw_3Vaqewn5"
+  );
+
+  const form = document.getElementById("signupForm");
+  const value = (id) => document.getElementById(id).value;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    if (value("password") !== value("confirm")) {
+      alert("Les mots de passe ne correspondent pas.");
+      return;
+    }
+
+    const button = form.querySelector(".btn-submit");
+    button.disabled = true;
+
+    const { error } = await client.auth.signUp({
+      email: value("email").trim(),
+      password: value("password"),
+      options: {
+        data: {
+          prenom: value("username").trim(),
+          age: Number(value("age")),
+          genre: value("gender")
+        },
+        emailRedirectTo: new URL("connexion.html", location.href).href
       }
-      localStorage.setItem(
-        "amora_user",
-        JSON.stringify({
-          name: document.getElementById("username").value.trim(),
-          email: document.getElementById("email").value.trim(),
-        })
-      );
     });
-  </script>
+
+    button.disabled = false;
+
+    if (error) {
+      alert("Erreur : " + error.message);
+      return;
+    }
+
+    alert("Vérifie ta boîte mail pour confirmer ton inscription.");
+    form.reset();
+  });
+</script>
 
 </body>
 </html>
