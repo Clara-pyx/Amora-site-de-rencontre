@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inscription – Amora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:wght@300;400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="auth-page signup-page">
+
+  <div class="split-screen">
+
+    <div class="split-visual">
+      <div class="split-visual-overlay"></div>
+      <div class="split-visual-text">
+        <span class="welcome">Amora</span>
+      </div>
+    </div>
+
+    <div class="split-form">
+      <div class="form-inner">
+        <h1>Créer votre compte</h1>
+
+        <form id="signupForm" action="index.html" method="get">
+          <div class="input-group">
+            <label for="username">Nom d'utilisateur</label>
+            <input id="username" name="username" type="text" placeholder="Ex. : Léa_Lomé" autocomplete="username" required />
+          </div>
+
+          <div class="input-group">
+            <label for="gender">Genre</label>
+            <select id="gender" name="gender" required>
+              <option value="">Choisir…</option>
+              <option value="male">Homme</option>
+              <option value="female">Femme</option>
+              <option value="other">Autre</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="age">Âge</label>
+            <input id="age" name="age" type="number" min="18" max="120" placeholder="18+" required />
+          </div>
+
+          <div class="input-group">
+            <label for="sexual-orientation">Orientation (optionnel)</label>
+            <select id="sexual-orientation" name="sexual-orientation">
+              <option value="">Je préfère ne pas répondre</option>
+              <option value="heterosexual">Hétérosexuel·le</option>
+              <option value="homosexual">Homosexuel·le</option>
+              <option value="bisexual">Bisexuel·le</option>
+              <option value="pansexual">Pansexuel·le</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="email">Adresse e-mail</label>
+            <input id="email" name="email" type="email" placeholder="vous@exemple.com" autocomplete="email" required />
+          </div>
+
+          <div class="input-group">
+            <label for="password">Mot de passe</label>
+            <input id="password" name="password" type="password" minlength="8" placeholder="8 caractères minimum" autocomplete="new-password" required />
+          </div>
+
+          <div class="input-group">
+            <label for="confirm">Confirmer le mot de passe</label>
+            <input id="confirm" name="confirm" type="password" minlength="8" autocomplete="new-password" required />
+          </div>
+
+          <label class="consent">
+            <input type="checkbox" name="consent" required />
+            <span>
+              J'accepte la <a href="politiqueDeConfidentialités.html">politique de confidentialité</a> et je confirme avoir 18 ans ou plus.
+            </span>
+          </label>
+
+          <button class="btn-submit" type="submit">S'inscrire</button>
+
+          <p class="signup-link">
+            Vous avez déjà un compte ? <a href="connexion.html">Connectez-vous ici</a>
+          </p>
+
+          <p class="signup-link" style="margin-top: 14px;">
+            <a href="index.html">← Retour à l'accueil</a>
+          </p>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById("signupForm").addEventListener("submit", (e) => {
+      const pwd = document.getElementById("password").value;
+      const confirm = document.getElementById("confirm").value;
+      if (pwd !== confirm) {
+        e.preventDefault();
+        alert("Les mots de passe ne correspondent pas.");
+        return;
+      }
+      localStorage.setItem(
+        "amora_user",
+        JSON.stringify({
+          name: document.getElementById("username").value.trim(),
+          email: document.getElementById("email").value.trim(),
+        })
+      );
+    });
+  </script>
+
+</body>
+</html>

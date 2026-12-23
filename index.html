@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Amora</title>
+  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet"
+  />
+  <script src="script.js?v=3" defer></script>
+</head>
+
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Amora accueil">
+      <span class="logo">Am</span><span class="brand-heart">♥</span><span class="logo">ra</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#discover">Découvrir</a>
+      <a href="#how">Notre concept</a>
+      <a href="#story">Témoignages</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="connexion.html" class="btn-signup" id="login">Se connecter</a>
+      <button class="menu-toggle" aria-label="Ouvrir le menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <img src="assets/image/sunset.jpg" alt="Soulmates" class="hero-image" />
+      <div class="video-shade"></div>
+
+      <div class="hero-content">
+        <div class="eyebrows">
+          <span class="etincelle">✦</span> Le seul vrai langage au monde est un baiser
+          <em class="author">— Alfred de Musset</em>
+        </div>
+        <br />
+        <h1>
+          La magie <br />
+          réside dans la capacité à embrasser <br />
+          <em>les contrastes</em> et à trouver la beauté dans <em>l'imperfection.</em>
+        </h1>
+        <p>
+          Dans un monde où les cœurs se complètent, <br />
+          la douceur des moments partagés s'accompagne du désir de construire <br />
+          la durabilité des liens.
+        </p>
+
+        <div class="hero-buttons">
+          <button class="btn btn-primary" id="heroDiscover">Faire une rencontre</button>
+          <a class="btn btn-glass" href="#how">Découvrir notre concept</a>
+        </div>
+
+        <div class="hero-foot">
+          <span class="scroll-mark">↓</span> Trouvez votre partenaire
+        </div>
+      </div>
+    </section>
+
+    <section id="discover" class="discover-section">
+      <div class="section-heading reveal">
+        <div>
+          <div class="dark-eyebrow">ET SI VOTRE ÂME-SŒUR ÉTAIT PLUS PROCHE QUE VOUS NE LE PENSIEZ ?</div>
+          <h2>Des personnes à<br /><em>rencontrer.</em></h2>
+        </div>
+        <p>Découvrez quelques profils et laissez<br />votre curiosité vous guider.</p>
+      </div>
+
+      <div class="profile-scroller">
+        <button class="scroll-btn prev" id="scrollPrev" aria-label="Profils précédents">‹</button>
+        <div class="profile-grid" id="profileGrid"></div>
+        <button class="scroll-btn next" id="scrollNext" aria-label="Profils suivants">›</button>
+      </div>
+
+      <div class="discover-bottom">
+        <span id="profileCount"></span>
+        <button class="btn btn-outline" id="loadMore">Voir d'autres profils <span>↗</span></button>
+      </div>
+    </section>
+
+    <section id="how" class="concept-section">
+      <div class="section-heading reveal">
+        <div>
+          <div class="dark-eyebrow">NOTRE CONCEPT</div>
+          <h2>Un lien qui se construit<br /><em>lentement.</em></h2>
+        </div>
+        <p>Trois étapes pour rencontrer<br />une personne qui vous ressemble.</p>
+      </div>
+
+      <div class="concept-grid">
+        <div class="concept-card reveal">
+          <span class="concept-num">01</span>
+          <h3>Créez votre profil</h3>
+          <p>Racontez qui vous êtes vraiment — sans filtre, sans cliché. Ce sont vos valeurs qui comptent.</p>
+        </div>
+        <div class="concept-card reveal">
+          <span class="concept-num">02</span>
+          <h3>Rencontrez avec intention</h3>
+          <p>Chaque profil est vérifié. Nous favorisons la qualité des échanges plutôt que la quantité.</p>
+        </div>
+        <div class="concept-card reveal">
+          <span class="concept-num">03</span>
+          <h3>Construisez durablement</h3>
+          <p>Des conversations sincères aux premières rencontres, nous vous accompagnons à chaque étape.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="story" class="story-section">
+      <div class="section-heading reveal">
+        <div>
+          <div class="dark-eyebrow">TÉMOIGNAGES</div>
+          <h2>Des histoires<br /><em>qui commencent ici.</em></h2>
+        </div>
+      </div>
+
+      <div class="story-grid">
+        <blockquote class="story-card reveal">
+          <p>« Nous nous sommes rencontrés sur Amora il y a un an. Aujourd'hui, on prépare notre mariage. Merci pour tout. »</p>
+          <footer>— Chloé & Mathis, Lomé</footer>
+        </blockquote>
+        <blockquote class="story-card reveal">
+          <p>« Ce que j'aime, c'est la sincérité des profils. On sent que les gens sont là pour du vrai. »</p>
+          <footer>— Nora, Aného</footer>
+        </blockquote>
+        <blockquote class="story-card reveal">
+          <p>« Après des années de sites de rencontre classiques, Amora a changé ma vision. Ici, on prend le temps. »</p>
+          <footer>— Julien, Bè-Kpota</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="dark-eyebrow">DÉMARREZ VOTRE HISTOIRE</div>
+      <div class="cta-content reveal">
+        <h2>Prêt à rencontrer<br /><em>votre âme-sœur ?</em></h2>
+        <p>Rejoignez Amora dès aujourd'hui et commencez votre voyage vers une rencontre sincère.</p>
+        <a href="inscription.html" class="btn btn-primary">Créer un compte</a>
+        <a href="connexion.html" class="btn btn-signup">Se connecter</a>
+      </div>
+    </section>
+  </main>
+
+  <button class="back-to-home" id="backToHome" aria-label="Retour à l'accueil" title="Retour à l'accueil">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="19" x2="12" y2="5"></line>
+      <polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+  </button>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>Amora est une plateforme de rencontre qui valorise la sincérité et la profondeur des relations. Nous croyons que chaque rencontre peut être le début d'une belle histoire.</p>
+      <br />
+      <p>
+        Toutes mentions et remerciements à <br />
+        <em>Mr. AKANATE</em> <br />
+        sans qui ce projet n'aurait pas pu voir le jour, ainsi qu'à mes camarades <br />
+        <em>
+          MENSAH Clara <br />
+          KUTO Ezeckiel <br />
+          ABODJI Idrissou <br />
+          N'SOUGAN Jonathan <br />
+          KANNI Fellini <br />
+          KANYI Daniel<br />
+        </em>
+        qui ont contribué à la réalisation et à l'aboutissement de ce projet. <br />
+      </p>
+      <h2>« L’amour est une chose simple et profonde. C’est un fait de la vie, comme la lumière du soleil. » – Albert Schweitzer</h2>
+    </div>
+
+    <p class="footer-copy">
+      © <span id="year"></span> Amora — Rencontres sincères. |
+      <a href="politiqueDeConfidentialités.html" target="_blank">Politique de confidentialité</a>
+    </p>
+  </footer>
+</body>
+</html>

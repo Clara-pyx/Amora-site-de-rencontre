@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Politique de confidentialité – Amora</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --cream: #faf7f5;
+      --gold: #f3e6bd;
+      --wine: #762f4e;
+      --wine-dark: #200122;
+      --rose: #db8aa7;
+      --rose-soft: #fbe6ee;
+      --text: #3a222d;
+      --muted: #7a606b;
+      --line: #eadde3;
+      --white: #fff;
+      --serif: "Playfair Display", serif;
+      --sans: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Halos d'ambiance, comme sur la page d'accueil */
+    .ambient {
+      position: fixed;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.14;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .ambient-one { background: #df9bb5; top: 10%; left: -250px; }
+    .ambient-two { background: #b77b98; bottom: 4%; right: -270px; }
+
+    /* Barre supérieure simplifiée */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 72px;
+      padding: 0 6.5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(45deg, #200122 0%, #6f0000 35%, #c21500 75%, #ffb347 100%);
+      color: #fff;
+      box-shadow: 0 6px 24px rgba(32, 1, 34, 0.25);
+    }
+    .brand {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      text-decoration: none;
+      color: #fff;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .brand-heart { color: #ff8ba7; font-size: 22px; }
+    .topbar a.back-link {
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .topbar a.back-link:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-2px);
+    }
+
+    /* Conteneur principal */
+    .policy-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 60px 6.5% 90px;
+    }
+
+    /* En-tête de la page */
+    .policy-hero {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .policy-eyebrow {
+      font-size: 11px;
+      letter-spacing: 2.6px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #b06a86;
+      margin-bottom: 14px;
+    }
+    .policy-hero h1 {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.08;
+      color: var(--wine);
+      margin: 0 0 14px;
+    }
+    .policy-hero h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--rose);
+    }
+    .policy-hero p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+    }
+
+    /* Carte sombre arrondie pour le préambule */
+    .policy-intro {
+      background: radial-gradient(circle at right bottom, #2a0d0d 4%, #652c2c 27%, #3f2525 45%, #c20404 70%, #860101 82%);
+      color: #fff4f8;
+      border-radius: 24px;
+      padding: 34px 32px;
+      margin-bottom: 44px;
+      box-shadow: 0 16px 40px rgba(32, 1, 34, 0.25);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    .policy-intro mark {
+      background: rgba(255, 233, 168, 0.95);
+      color: #2a1a24;
+      padding: 0 0.25em;
+      border-radius: 4px;
+    }
+
+    /* Sommaire en grille de pilules */
+    .toc {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px 28px 22px;
+      margin-bottom: 50px;
+      box-shadow: 0 10px 30px rgba(118, 47, 78, 0.06);
+    }
+    .toc-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--wine);
+      margin: 0 0 16px;
+    }
+    .toc-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      counter-reset: toc;
+    }
+    .toc-grid li { counter-increment: toc; }
+    .toc-grid a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: var(--rose-soft);
+      color: var(--wine);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.2s, color 0.2s;
+    }
+    .toc-grid a::before {
+      content: counter(toc, decimal-leading-zero);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--rose);
+    }
+    .toc-grid a:hover {
+      background: var(--wine);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .toc-grid a:hover::before { color: #ffd6e5; }
+
+    /* Sections */
+    .policy-section {
+      margin-bottom: 42px;
+      scroll-margin-top: 90px;
+    }
+    .policy-section h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(22px, 2.6vw, 30px);
+      color: var(--wine);
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--rose-soft);
+    }
+    .policy-section p {
+      margin: 0 0 14px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .policy-section ul {
+      margin: 0 0 16px;
+      padding-left: 20px;
+    }
+    .policy-section li {
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+    .policy-section strong { color: var(--wine); }
+    .policy-section a {
+      color: #c21500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    mark {
+      background: var(--gold);
+      color: #2a1a24;
+      padding: 0 0.25em;
+      border-radius: 4px;
+    }
+
+    .tableau {
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      box-shadow: 0 8px 24px rgba(118, 47, 78, 0.05);
+      margin: 0 0 18px;
+    }
+    .tableau table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 560px;
+    }
+    .tableau th {
+      background: var(--rose-soft);
+      color: var(--wine);
+      font-weight: 600;
+      text-align: left;
+      padding: 14px 16px;
+      font-size: 13px;
+      letter-spacing: 0.3px;
+    }
+    .tableau td {
+      padding: 13px 16px;
+      border-top: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--text);
+    }
+    .tableau tr:nth-child(even) td { background: #fdf7fa; }
+
+    .highlight-card {
+      background: linear-gradient(135deg, #ff9b20, #fe5537);
+      border-radius: 20px;
+      padding: 26px 28px;
+      border: 1px solid #e6d6a6;
+      box-shadow: 0 8px 22px rgba(118, 47, 78, 0.06);
+    }
+    .highlight-card h2 {
+      border-bottom-color: rgba(118, 47, 78, 0.18);
+    }
+
+    .footer {
+      padding: 50px 6.5% 34px;
+      background: linear-gradient(45deg, #200122 0%, #6f0000 35%, #c21500 75%, #ffb347 100%);
+      color: #fff4f8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .footer-links a {
+      color: #fff4f8;
+      text-decoration: none;
+      font-size: 13px;
+      opacity: 0.85;
+    }
+    .footer-links a:hover { opacity: 1; }
+    .footer-copy {
+      font-size: 12px;
+      opacity: 0.7;
+      margin: 0;
+    }
+
+    .back-to-home {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 0;
+      background: linear-gradient(135deg, #ff9b20, #fe5537);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(254, 85, 55, 0.45);
+      transition: transform 0.25s, box-shadow 0.25s;
+      z-index: 50;
+    }
+    .back-to-home:hover {
+      transform: translateY(-4px) scale(1.06);
+      box-shadow: 0 16px 34px rgba(254, 85, 55, 0.6);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --cream: #1a0d12;
+        --text: #f3e8ee;
+        --muted: #c9aeb8;
+        --line: #47303c;
+        --white: #24131a;
+        --rose-soft: #3a1f2b;
+        --gold: #e6d6a6;
+      }
+      body { background: #1a0d12; }
+      .policy-section h2 { color: #f29ac0; border-bottom-color: #47303c; }
+      .policy-hero h1 { color: #f29ac0; }
+      .policy-hero h1 em { color: #ffb8d1; }
+      .toc, .tableau { background: #24131a; border-color: #47303c; }
+      .toc-grid a { background: #3a1f2b; color: #f29ac0; }
+      .toc-grid a:hover { background: #f29ac0; color: #1a0d12; }
+      .tableau th { background: #3a1f2b; color: #f29ac0; }
+      .tableau td { color: #f3e8ee; }
+      .tableau tr:nth-child(even) td { background: #2b1720; }
+      .policy-intro { box-shadow: none; }
+      mark { color: #2a1a24; }
+    }
+
+    @media (max-width: 600px) {
+      .topbar { padding: 0 5%; height: 64px; }
+      .topbar a.back-link { padding: 8px 14px; font-size: 12px; }
+      .policy-wrap { padding: 40px 5% 70px; }
+      .policy-intro { padding: 24px 20px; border-radius: 18px; }
+      .toc { padding: 20px; border-radius: 18px; }
+      .back-to-home { width: 48px; height: 48px; bottom: 18px; right: 18px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Amora accueil">
+      <span>Am</span><span class="brand-heart">♥</span><span>ra</span>
+    </a>
+    <a class="back-link" href="index.html">← Retour à l'accueil</a>
+  </header>
+
+  <main class="policy-wrap">
+
+    <div class="policy-hero">
+      <div class="policy-eyebrow">Amora — Vos données, votre contrôle</div>
+      <h1>Politique de<br /><em>confidentialité.</em></h1>
+      <p>Dernière mise à jour : <strong>Mercredi 16 décembre 2026</strong></p>
+    </div>
+
+    <div class="policy-intro">
+      Amora est un site de rencontre réservé aux personnes majeures. Cette politique explique quelles données nous collectons, pourquoi, avec qui nous les partageons et comment vous gardez le contrôle. Elle est établie conformément à la <mark>loi togolaise n° 2019-014 du 29 octobre 2019</mark> relative à la protection des données à caractère personnel.
+    </div>
+
+    <nav class="toc" aria-label="Sommaire">
+      <h2 class="toc-title">Sommaire</h2>
+      <ol class="toc-grid">
+        <li><a href="#responsable">Responsable du traitement</a></li>
+        <li><a href="#donnees">Données collectées</a></li>
+        <li><a href="#sensibles">Données sensibles</a></li>
+        <li><a href="#finalites">Finalités</a></li>
+        <li><a href="#destinataires">Qui voit vos données</a></li>
+        <li><a href="#transferts">Transferts hors du Togo</a></li>
+        <li><a href="#conservation">Conservation</a></li>
+        <li><a href="#securite">Sécurité</a></li>
+        <li><a href="#droits">Vos droits</a></li>
+        <li><a href="#age">Âge minimum</a></li>
+        <li><a href="#cookies">Cookies</a></li>
+        <li><a href="#modifications">Modifications</a></li>
+      </ol>
+    </nav>
+
+    <section class="policy-section" id="responsable">
+      <h2>1. Responsable du traitement</h2>
+      <p>Le responsable du traitement est <mark>MENSAH Clara</mark>, <mark>Agoe Cacaveli</mark>, Togo.</p>
+      <p>Contact pour toute question sur vos données : <mark>mensahclara78@gmail.com</mark> – <mark>+22890598338</mark>.</p>
+    </section>
+
+    <section class="policy-section" id="donnees">
+      <h2>2. Données que nous collectons</h2>
+      <div class="tableau">
+        <table>
+          <thead>
+            <tr><th>Catégorie</th><th>Exemples</th><th>Obligatoire ?</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Compte</td><td>Prénom ou pseudo, date de naissance, e-mail ou téléphone, mot de passe chiffré</td><td>Oui</td></tr>
+            <tr><td>Profil</td><td>Sexe, personnes recherchées, ville, photos</td><td>Oui</td></tr>
+            <tr><td>Profil complémentaire</td><td>Présentation, centres d’intérêt, profession, études</td><td>Non</td></tr>
+            <tr><td>Données sensibles</td><td>Informations révélant la vie sexuelle ou l’orientation, et, si vous les indiquez, la religion, l’origine ethnique ou la santé</td><td>Selon le cas, avec votre accord écrit</td></tr>
+            <tr><td>Activité</td><td>Mentions « j’aime », correspondances, messages, signalements, blocages</td><td>Générées par l’utilisation</td></tr>
+            <tr><td>Données techniques</td><td>Adresse IP, type d’appareil et de navigateur, dates de connexion</td><td>Collectées automatiquement</td></tr>
+            <tr><td>Localisation</td><td>Position approximative pour proposer des profils proches</td><td>Non</td></tr>
+            <tr><td>Paiement</td><td>Référence, montant et date de la transaction</td><td>Seulement pour les services payants</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Sans les données obligatoires, nous ne pouvons pas créer votre compte. Nous ne conservons pas vos codes secrets de mobile money ni vos numéros complets de carte bancaire.</p>
+    </section>
+
+    <section class="policy-section" id="sensibles">
+      <h2>3. Données sensibles</h2>
+      <p>Un site de rencontre peut révéler des informations intimes. Nous ne traitons ces données qu’avec votre consentement écrit, recueilli par une case distincte, non cochée par défaut, à l’inscription. Vous pouvez retirer ce consentement à tout moment dans les paramètres ou en nous écrivant. Certaines fonctionnalités pourront alors ne plus être disponibles, et le retrait peut entraîner la fermeture du compte si la donnée est indispensable au service.</p>
+    </section>
+
+    <section class="policy-section" id="finalites">
+      <h2>4. Pourquoi nous utilisons vos données</h2>
+      <div class="tableau">
+        <table>
+          <thead>
+            <tr><th>Finalité</th><th>Fondement</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Créer et gérer votre compte, proposer des profils, permettre les échanges</td><td>Exécution du contrat (conditions d’utilisation)</td></tr>
+            <tr><td>Traiter les données sensibles de votre profil</td><td>Consentement écrit</td></tr>
+            <tr><td>Utiliser votre localisation</td><td>Consentement</td></tr>
+            <tr><td>Prévenir les faux profils, les arnaques, le harcèlement et l’accès des mineurs</td><td>Protection des utilisateurs et respect de nos obligations légales</td></tr>
+            <tr><td>Gérer les paiements</td><td>Exécution du contrat et obligations légales</td></tr>
+            <tr><td>Envoyer des offres promotionnelles</td><td>Consentement préalable, retirable à tout moment</td></tr>
+            <tr><td>Assurer la sécurité et améliorer le site</td><td>Exécution du contrat ; consentement pour les cookies non nécessaires</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Aucune décision produisant des effets juridiques à votre égard n’est prise uniquement par un traitement automatisé.</p>
+    </section>
+
+    <section class="policy-section" id="destinataires">
+      <h2>5. Qui peut voir vos données</h2>
+      <ul>
+        <li><strong>Les autres membres</strong> voient votre profil public : pseudo, âge, ville, photos, présentation et les informations que vous choisissez d’afficher. Ils peuvent en faire des captures d’écran ; partagez avec prudence.</li>
+        <li><strong>Notre équipe habilitée</strong>, tenue à la confidentialité, accède aux données nécessaires à l’assistance et à la modération. Les messages ne sont consultés qu’en cas de signalement, de soupçon sérieux d’abus ou d’obligation légale.</li>
+        <li><strong>Nos prestataires</strong> (hébergement, envoi d’e-mails et de SMS, paiement) agissent sur nos instructions, dans le cadre d’un contrat écrit.</li>
+        <li><strong>Les autorités</strong> légalement habilitées peuvent obtenir des données dans les cas prévus par la loi.</li>
+      </ul>
+      <p>Nous ne vendons pas vos données personnelles.</p>
+    </section>
+
+    <section class="policy-section" id="transferts">
+      <h2>6. Transferts hors du Togo</h2>
+      <p>Certains prestataires sont situés à l’étranger. Avant tout transfert, nous informons l’Instance de protection des données à caractère personnel (IPDCP) et vérifions que le pays assure une protection suffisante, ou nous appliquons l’une des autres conditions prévues par la loi.</p>
+    </section>
+
+    <section class="policy-section" id="conservation">
+      <h2>7. Durées de conservation</h2>
+      <div class="tableau">
+        <table>
+          <thead>
+            <tr><th>Données</th><th>Durée</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Compte et profil</td><td>Tant que le compte est actif</td></tr>
+            <tr><td>Compte inactif</td><td>Suppression après 12 mois, avec avertissement préalable</td></tr>
+            <tr><td>Compte supprimé</td><td>Profil masqué immédiatement, données effacées sous 30 jours</td></tr>
+            <tr><td>Messages</td><td>Jusqu’à la suppression du compte</td></tr>
+            <tr><td>Journaux de connexion</td><td>12 mois</td></tr>
+            <tr><td>Signalements et comptes bannis</td><td>3 ans au maximum, pour prévenir les récidives et défendre nos droits</td></tr>
+            <tr><td>Paiements</td><td>Durée imposée par les obligations comptables et fiscales</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="policy-section highlight-card" id="securite">
+      <h2>8. Sécurité</h2>
+      <p>Nous protégeons vos données notamment par le chiffrement des connexions (HTTPS), le hachage des mots de passe, la limitation des accès, la journalisation et des sauvegardes. Aucun système n’est infaillible. En cas d’incident affectant vos données, nous vous informerons dans les meilleurs délais, ainsi que les autorités compétentes.</p>
+    </section>
+
+    <section class="policy-section" id="droits">
+      <h2>9. Vos droits</h2>
+      <p>Vous pouvez, gratuitement sauf frais de reproduction d’une copie :</p>
+      <ul>
+        <li>être informé et accéder à vos données, et en recevoir une copie ;</li>
+        <li>les faire rectifier, compléter ou mettre à jour ;</li>
+        <li>demander leur verrouillage, leur suppression ou leur effacement ;</li>
+        <li>vous opposer à un traitement pour un motif légitime, et à toute prospection ;</li>
+        <li>retirer votre consentement.</li>
+      </ul>
+      <p>Écrivez à <mark>mensahclara78@gmail.com</mark> en justifiant de votre identité. Nous répondons dans un délai maximal d’un mois. Vous pouvez aussi saisir l’IPDCP. Les ayants droit d’un membre décédé peuvent demander la mise à jour de ses données.</p>
+    </section>
+
+    <section class="policy-section highlight-card" id="age">
+      <h2>10. Âge minimum</h2>
+      <p>Amora est strictement réservé aux personnes âgées de 18 ans ou plus. Nous pouvons demander une preuve d’âge. Tout compte appartenant à un mineur est fermé et ses données sont supprimées, sauf celles que la loi impose de conserver. Vous pouvez signaler un tel compte à <mark>mensahclara78@gmail.com</mark>.</p>
+    </section>
+
+    
+    <section class="policy-section" id="cookies">
+      <h2>11. Cookies</h2>
+      <p>Les cookies strictement nécessaires permettent la connexion et la sécurité. Les cookies de mesure d’audience ou de publicité ne sont déposés qu’avec votre accord. Vous pouvez modifier votre choix à tout moment via le lien « Gérer les cookies ».</p>
+    </section>
+
+   
+    <section class="policy-section" id="modifications">
+      <h2>12. Modifications</h2>
+      <p>Nous pouvons mettre à jour cette politique. En cas de changement important, nous vous prévenons par e-mail ou sur le site avant son application, et demandons à nouveau votre consentement lorsque c’est nécessaire.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="brand">
+      <span>Am</span><span class="brand-heart">♥</span><span>ra</span>
+    </div>
+    <nav class="footer-links">
+      <a href="index.html#discover">Découvrir</a>
+      <a href="index.html#how">Concept</a>
+      <a href="index.html#story">Témoignages</a>
+    
+    </nav>
+    <p class="footer-copy">© 2026 Amora — Rencontres sincères.</p>
+  </footer>
+
+  
+  <button class="back-to-home" id="backToHome" aria-label="Retour à l'accueil" title="Retour à l'accueil">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="19" x2="12" y2="5"></line>
+      <polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+  </button>
+
+ <script>
+  document.getElementById("backToHome").addEventListener("click", () => {
+    window.location.href = "index.html#home";
+  });
+</script>
+</body>
+</html>
