@@ -1,4 +1,4 @@
-const supabase = window.supabase.createClient(
+const supabaseClient = window.supabase.createClient(
   "https://oztbiazhqdgfxmzhdowf.supabase.co",
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im96dGJpYXpocWRnZnhtemhkb3dmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NzUzNDAsImV4cCI6MjExMzU1MTM0MH0.dWj2saVCu7hqqqHwl_RvIyeeDILNJ0tio35eOgX-sYs"
 );
@@ -10,7 +10,6 @@ const PROFILES = [
     age: 27,
     city: "Bassar",
     bio: "Amoureuse des livres, du café et des longues balades.",
-    orientation: "Hétérosexuelle",
     img: "https://images.pexels.com/photos/40175467/pexels-photo-40175467.jpeg?w=600",
     tags: ["Lecture", "Voyages", "Café"],
     verified: true,
@@ -21,7 +20,6 @@ const PROFILES = [
     age: 31,
     city: "Lomé",
     bio: "Photographe le week-end, développeuse la semaine. Toujours partante pour une expo.",
-    orientation: "Bisexuelle",
     img: "https://images.pexels.com/photos/3290238/pexels-photo-3290238.jpeg",
     tags: ["Photo", "Art", "Geek"],
     verified: true,
@@ -32,7 +30,6 @@ const PROFILES = [
     age: 25,
     city: "Aneho",
     bio: "Danseuse, gourmande et curieuse du monde. Cherche quelqu'un pour partager des rires.",
-    orientation: "Hétérosexuelle",
     img: "https://images.pexels.com/photos/34249457/pexels-photo-34249457.jpeg?w=600",
     tags: ["Danse", "Cuisine", "Plage"],
     verified: true,
@@ -43,7 +40,6 @@ const PROFILES = [
     age: 29,
     city: "Djarkpenga",
     bio: "Passionné de musique et de randonnées à Kpalimé.",
-    orientation: "Homosexuelle",
     img: "https://images.pexels.com/photos/29292085/pexels-photo-29292085.jpeg?w=600",
     tags: ["Vin", "Musique", "Montagne"],
     verified: true,
@@ -54,7 +50,6 @@ const PROFILES = [
     age: 28,
     city: "Djarpkenga",
     bio: "Architecte d'intérieur, fan d'illustration. Déteste les rendez-vous ennuyeux.",
-    orientation: "Hétérosexuelle",
     img: "https://images.pexels.com/photos/14473460/pexels-photo-14473460.png",
     tags: ["Design", "Illustration"],
     verified: true,
@@ -65,7 +60,6 @@ const PROFILES = [
     age: 26,
     city: "Lomé",
     bio: "Professeure des écoles, amoureuse des chats, du cinéma et des voyages improvisés.",
-    orientation: "Bisexuelle",
     img: "https://images.pexels.com/photos/37337008/pexels-photo-37337008.jpeg?w=600",
     tags: ["Cinéma", "Chats", "Voyage"],
     verified: true,
@@ -76,7 +70,6 @@ const PROFILES = [
     age: 33,
     city: "Siou",
     bio: "Chef cuisinier, passionné de jazz et de longues discussions jusqu'à l'aube.",
-    orientation: "Hétérosexuelle",
     img: "https://images.pexels.com/photos/32519369/pexels-photo-32519369.jpeg",
     tags: ["Cuisine", "Jazz", "Voyage"],
     verified: true,
@@ -87,7 +80,6 @@ const PROFILES = [
     age: 30,
     city: "Niamtougou",
     bio: "Journaliste indépendante, toujours à la recherche de la prochaine bonne histoire.",
-    orientation: "Hétérosexuelle",
     img: "https://images.pexels.com/photos/40624573/pexels-photo-40624573.jpeg",
     tags: ["Écriture", "Voyage", "Vinyle"],
     verified: true,
@@ -437,7 +429,7 @@ function initScrollNavbar() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  console.log("Supabase branché :", supabase);
+  console.log("Supabase branché :", supabaseClient);
   loadLikes();
   renderProfiles();
   updateAuthUI();
